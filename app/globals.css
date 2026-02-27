@@ -1,0 +1,306 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@layer theme, base, components, utilities;
+
+/* Sparkle stars layer removed */
+
+:root {
+  --omen-red: 220 60 60; /* Vibrant red */
+  --omen-orange: 255 120 60; /* Vibrant orange */
+  --omen-yellow: 255 200 80; /* Vibrant yellow */
+  --omen-dark: 10 10 10; /* Deep black */
+  --omen-bg: 18 18 22; /* Omen dark background */
+}
+
+@layer base {
+
+  :root {
+    --color-primary: #fff;
+    --color-primary-dark: #222;
+    --color-primary-light: #eee;
+    --color-accent: #bbb;
+    --color-bg: #111;
+    --color-bg-dark: #000;
+    --color-glass: rgba(30, 30, 30, 0.7);
+    --color-glass-light: rgba(60, 60, 60, 0.5);
+    --color-border: #bbb;
+  }
+}
+
+@layer components {
+      .filter-btn {
+        background: linear-gradient(135deg, #111 0%, #444 100%);
+        border: 1px solid #bbb;
+        color: #fff;
+        transition: all 0.2s;
+        box-shadow: 0 2px 12px 0 rgba(200,200,200,0.08);
+      }
+      .filter-btn.selected {
+        background: linear-gradient(135deg, #222 0%, #111 100%);
+        color: #fff;
+        box-shadow: 0 4px 24px 0 rgba(200,200,200,0.18);
+      }
+      .filter-btn:hover {
+        background: linear-gradient(135deg, #444 0%, #111 100%);
+        color: #fff;
+        border-color: #fff;
+        box-shadow: 0 6px 24px 0 rgba(200,200,200,0.22);
+      }
+    .nav-hover-up {
+      transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s;
+    }
+    .nav-hover-up:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px -8px rgba(0,0,0,0.12);
+    }
+  .glass {
+    background: rgba(20, 24, 36, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(64, 156, 180, 0.18);
+    box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.55),
+      inset 0 2px 0 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .cosmic-bg {
+    background: #000 !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cosmic-bg::before {
+    content: none;
+  }
+
+  .post-card {
+    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.65s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 0 40px -10px rgb(64 156 180 / 0.18);
+  }
+
+  .cosmic-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .cosmic-button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 3.5s infinite;
+  }
+
+  .cosmic-input {
+    background: #111;
+    border: 1px solid #444;
+    color: #fff;
+    transition: all 0.35s ease;
+  }
+
+  .cosmic-input:focus {
+    border-color: rgb(64 156 180);
+    box-shadow: 0 0 0 4px rgba(64, 156, 180, 0.12);
+    outline: none;
+  }
+
+  .neon-text {
+    background: linear-gradient(90deg, #409cb4, #5a5078);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    top: 100px;
+    right: 24px;
+    z-index: 200;
+    animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .toast-exit {
+    animation: slideOutRight 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  }
+
+  /* Gradient borders */
+  .gradient-border {
+    position: relative;
+    border: none;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(64, 156, 180, 0.3), rgba(90, 80, 120, 0.3), rgba(180, 90, 100, 0.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Floating label style for form */
+  .form-group {
+    position: relative;
+  }
+
+  .form-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgb(64 156 180 / 0.7);
+    margin-bottom: 0.5rem;
+    display: block;
+    font-weight: 600;
+  }
+
+  /* Pulse animation for loading */
+  .cosmic-pulse {
+    animation: cosmicPulse 2s infinite ease-in-out;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s infinite;
+    border-radius: 12px;
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.08;
+  }
+
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    left: 250%;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+@keyframes cosmicPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.9s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #232323;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(120deg, #f5f5f5 0%, #bdbdbd 100%);
+  border-radius: 20px;
+}
